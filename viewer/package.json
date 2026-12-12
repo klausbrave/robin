@@ -9,7 +9,7 @@
     "build": "npm run notebook && vite build",
     "build:site": "npm run notebook && node scripts/package-field.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 5180 --strictPort",
-    "test": "node --test --test-concurrency=1 scripts/*.test.mjs",
+    "test": "npm run notebook && node --test --test-concurrency=1 scripts/*.test.mjs",
     "check:browser": "node scripts/browser-check.mjs",
     "check:notebook": "npm run notebook && node publish/check.mjs",
     "render": "node scripts/sunwing-render.mjs",
