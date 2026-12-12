@@ -122,7 +122,7 @@ function credits(){
   return `<section id="credits" class="credits"><h2>Credits & sources</h2>
     <p>Thank you to the researchers, photographers, recordists and developers who helped us see this little bird more clearly. <a href="https://github.com/klausbrave/robin/blob/main/docs/research.md#research-and-acknowledgements">Find the authors and their work</a> or <a href="https://github.com/klausbrave/robin/blob/main/CREDITS.md#credits-and-licences">check asset credits and licences</a>.</p>
     <details open><summary>Bird, textures & habitat</summary>
-      <p>Field Perch and <i>Sunwing</i> by Klaus Bravenboer, made with Codex, Blender and Three.js. The film, animation tests and lighting studies come from the animated 3D bird. Some plumage colours come from synthetic ImageGen reference views.</p>
+      <p>Built with Three.js, Python, and Blender. Klaus Bravenboer made Field Perch and <i>Sunwing</i> with Codex. The film, animation tests and lighting studies come from the animated 3D bird. Some plumage colours come from synthetic ImageGen reference views.</p>
       <p>The <a href="#methods-film">methods chapter</a> includes two silent video excerpts generated through fal.ai, an ImageGen storyboard and four ImageGen targets. We used them to plan shots and judge the finish. The moving robin in <i>Sunwing</i> is rendered from the rig.</p>
       <p>Contour, cheek and shoulder details use cropped, filtered and remapped samples from <a href="https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_profile.jpg"><i>Erithacus rubecula profile</i></a> by C-M. These adapted textures retain the <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> licence.</p>
       <p>The model’s skull reference is a simplified and aligned scan of <a href="https://doi.org/10.48370/OFD/NZ9SXX">specimen DK03</a>, collection of Dominika Koprowska, Mammal Research Institute, Polish Academy of Sciences, 2022, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
@@ -207,7 +207,7 @@ export function render(lab,chapters=[],{heights,waveform,track}){
     <div class="entry how" id="rig">
      <div class="story"><span class="label">From a model to a moving bird</span>
        <h3>Follow the shadow of a claw</h3>
-       <p>Python scripts build a skeleton in Blender. A GLB file carries its shape, joints and animation to the browser, where Three.js bends the toes and adds detail near the lens.</p>
+       <p>Three.js bends the toes around the willow and adds detail as the camera comes closer. Python scripts build the skeleton in Blender. A GLB file carries the shape, joints and animation to the browser.</p>
        <p>We sent a posed foot back to Blender with a piece of the willow. A second renderer could now trace the light around the same small hooks. Did the claw really touch the branch, or did a painted shadow make it look that way?</p>
      </div>${plate('renderers')}</div>
   </section>

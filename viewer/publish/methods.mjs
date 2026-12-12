@@ -230,7 +230,7 @@ export default function render(){
         <p>MiniMax H3 Max animated six shots. We took frame 161 from the fourth shot, after the food had gone, to start the fifth. That let the head tilt have its own beat. In the opening, we adjusted the picture to keep the bill open through the high whistle. The 32-second edit used a separate soundtrack.</p>
         <h3>Sunwing</h3>
         <p>The standalone flight prompt asked for a launch, six or more wingbeats, a bank and a landing. We used its result to judge lighting. We went back to field observations for posture and timing.</p>
-        <p>For <i>Sunwing</i>, we built a jointed bird in Blender and animated it in Three.js. The camera starts at the eye, follows the bill and breast, then rises over the folded wing. A single clock coordinates the banking turn, wing sounds and touchdown.</p>
+        <p>We rendered <i>Sunwing</i> in Three.js using the same bird you can fly in the browser. Python scripts built the rig in Blender. The camera starts at the eye, follows the bill and breast, then rises over the folded wing. A single clock coordinates the banking turn, wing sounds and touchdown.</p>
         <p>The original 28.8-second cut gave us fixed frames for further tests. A longer rehearsal took the camera into the sun twice. For the final 30 seconds we chose a single, earlier pass. It gives you time to see the shadows of the overlapping feathers before the bird turns for home.</p>
         <p>The generated movies stay outside that render. Earlier synthetic views helped establish some plumage colours. The four studies below set a later target for surface detail.</p>
       </div>

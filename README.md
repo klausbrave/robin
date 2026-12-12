@@ -1,6 +1,6 @@
 # Robin
 
-**An interactive European robin, built with Blender, Python and Three.js.** Fly it, pause a wingbeat, follow a single feather or watch a pair exchange food on a willow branch.
+**Built with Three.js, Python, and Blender.** Fly an interactive European robin, pause a wingbeat, follow a single feather or watch a pair exchange food on a willow branch.
 
 [Explore the bird](https://field-perch.klausbiz.chatgpt.site/) · [Watch *Sunwing* · 30 s](https://field-perch.klausbiz.chatgpt.site/notebook/#flight) · [Behind the scenes · 40 s](https://field-perch.klausbiz.chatgpt.site/notebook/#making) · [How we judged quality](https://field-perch.klausbiz.chatgpt.site/notebook/#quality)
 
@@ -81,7 +81,7 @@ The acceptance rule requires evidence in all eleven areas, six mandatory checks 
 
 *Watch the dark tips against the flank at one-sixth speed. On the left, one set of feathers disappears before its replacement arrives. On the right, the same fan travels all the way through the fold.*
 
-Python builds a jointed bird in Blender. A [skinned GLB](viewer/public/assets/robin.glb) carries seven animation clips, a 137-joint skin, textures and shape changes. Three.js then deforms feathers, illuminates the scene and coordinates the camera, sound and controls. The browser and *Sunwing* share the rig. The film spends extra samples on focus, exposure and motion.
+Three.js bends individual feathers, lights the wing from behind and keeps the camera, calls and movement in sync. Python scripts build the jointed bird in Blender and export a [skinned GLB](viewer/public/assets/robin.glb) with seven animation clips, a 137-joint skin, textures and shape changes. The browser and *Sunwing* share the rig. The film spends extra samples on focus, exposure and motion.
 
 - **Wing.** The sixth primary measures 64.5 mm on the reference specimen, the outermost just 25 mm. [Flight vanes](viewer/src/flight-vanes.js) and [wing flex](viewer/src/wing-flex.js) preserve the fan as the wrist folds. The rig’s nominal 14.65 Hz beat sits inside the measured 14.1–15.5 Hz range. The film slows it down during the bank.
 - **Breast.** A raised barb once crossed fourteen stripes in the painted grain. Now [one nine-point curve](viewer/src/barb-chart.js) guides geometry and shading. A later diagnostic view used 53,389 curved barbs. [Follow a single ridge](https://field-perch.klausbiz.chatgpt.site/notebook/#research).
@@ -103,8 +103,8 @@ The [research guide](docs/research.md) traces the papers, photographic reference
 
 | Path | What to look for |
 | --- | --- |
-| [source/](source/) and [assets/](assets/) | Blender builders, fitted reference data, appearance maps and recordings |
-| [viewer/src/](viewer/src/) | 3D scene, shaders, motion, live studies, interaction and staged loading |
+| [viewer/src/](viewer/src/) | Three.js scene, shaders, motion, live studies, interaction and staged loading |
+| [source/](source/) and [assets/](assets/) | Python builders for Blender, fitted reference data, appearance maps and recordings |
 | [viewer/scripts/](viewer/scripts/) | Tests, asset packing, lighting tools, the film camera and sound mix |
 | [viewer/publish/](viewer/publish/) | Notebook templates, public journal, captions, comparison images and films |
 | [docs/](docs/) | [Build and render](docs/build.md) · [Quality](docs/quality.md) · [Research](docs/research.md) |

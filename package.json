@@ -1,7 +1,7 @@
 {
   "name": "robin",
   "version": "1.0.0",
-  "description": "An interactive European robin, its procedural model, and the Sunwing production notebook.",
+  "description": "Built with Three.js, Python, and Blender. An interactive European robin and the Sunwing production notebook.",
   "private": true,
   "license": "MIT",
   "repository": {
