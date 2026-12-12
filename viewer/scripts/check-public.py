@@ -48,9 +48,9 @@ for p in public_files:
     for name,pattern in patterns.items():
         if re.search(pattern.encode(),scan,re.I):reject(p,name)
     # A published GitHub owner can also be a local account name. Exclude
-    # just the known canonical URL in notebook links from this one check.
+    # just the known canonical URL in links from this one check.
     identity=data
-    if p==notebook/'index.html':
+    if p in (root/'index.html',notebook/'index.html'):
         identity=re.sub(rb'href="https://github\.com/klausbrave/robin(?=[/"])',b'href="',data)
     for part in machine:
         if part.lower().encode() in identity.lower():reject(p,'local machine identifier')

@@ -114,8 +114,11 @@ try {
   assert.equal((await now()).pair.points.owner,'male');
   await shot('offer');
   await click('[data-world="perch"]');
+  const sourceLink='footer a[href="https://github.com/klausbrave/robin"]';
+  assert.ok(await page.locator(sourceLink).isVisible(),'Missing viewer source link');
   await click('.notebook-link');
   await page.waitForURL('**/notebook/');
+  await page.locator(sourceLink).waitFor({state:'visible'});
   await click('.film-links a[href="#quality"]');
   await click('[data-pick="0"]');
   assert(await $('.mt-verdict[open]').isVisible());
