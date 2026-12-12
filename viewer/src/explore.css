@@ -1,0 +1,54 @@
+/* The six stills open live cameras. Keep them within reach of the stage. */
+.specimens { margin-bottom:15px; padding-bottom:14px; border-bottom:1px solid var(--dark-line); }
+#close-heading { margin:0 0 11px; }
+.specimen-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px 9px; }
+.specimen-grid button { padding:0; margin:0; border:0; background:none; color:var(--ink); font:600 14px/1.25 var(--utility); text-align:left; }
+.specimen-grid img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:5px; margin-bottom:5px; }
+.specimen-grid button:is([aria-pressed=true],:hover:enabled) { color:#894621; }
+.specimen-grid button[aria-pressed=true] img { outline:2px solid #914421; outline-offset:1px; }
+.specimen-grid button:hover:enabled img { box-shadow:0 0 0 2px var(--paper),0 0 0 3px #a3764d; }
+.specimen-grid button[aria-pressed=true] span { text-decoration:underline; text-underline-offset:4px; }
+#solo .movement-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 9px; }
+#solo .motion { padding:0 6px; grid-template-columns:clamp(25px,2.2vw,38px) 1fr; gap:6px; font-size:clamp(16px,1.35vw,22px); height:clamp(42px,5.1vh,54px); }
+#solo .motion svg { width:100%; height:auto; stroke-width:1.15; }
+#solo .motion:nth-last-child(-n+2){border-bottom-color:transparent}
+#solo .voice { margin-top:14px; }
+.detail-study-links { display:grid; gap:0; margin:12px 0 22px; }
+.detail-row { display:flex; align-items:center; flex-wrap:wrap; gap:1px 16px; border-top:1px solid var(--line); padding:7px 2px; }
+.detail-label {min-width:70px; font:600 14px/1.3 var(--utility);color:#834326;}
+.detail-row :is(button,a,label) {font:14px/1.25 var(--utility); min-height:32px; display:inline-flex; align-items:center; text-underline-offset:4px; text-decoration-color:#99997c;}
+.detail-row label {gap:6px;}
+.detail-row input {width:16px; height:16px;}
+body[data-world=flight] .specimens,
+body[data-world=flight] .detail-row:first-child {display:none}
+.lab-presets button {font-size:14px;}
+.controls-help {font-size:14px; flex-wrap:wrap;}
+@media(max-width:1150px) {
+  #solo .motion {font-size:16px;gap:4px;padding-inline:3px;}
+  #solo .movement-list {column-gap:6px;}
+  #close-heading {font-size:27px;}
+  .lab-presets{display:grid;grid-template-columns:1fr 1fr;}
+}
+@media(max-width:730px) {
+  .layout:not(.lab-open) {display:flex;flex-direction:column;}
+  .layout:not(.lab-open) .viewer {display:contents;}
+  .layout:not(.lab-open) .stage {margin-top:8px;}
+  .layout:not(.lab-open) .detail-study-links {order:5;margin:10px 0;}
+  .layout:not(.lab-open) .controls-help {font-size:13px; margin:8px 0 12px;gap:2px;}
+  .keyboard-help {display:none;}
+  #solo {padding-top:12px;}
+  #solo .motion {font-size:19px;grid-template-columns:31px 1fr; gap:7px;}
+  #close-heading {font-size:30px;}
+  .specimen-grid button {font-size:15px;}
+  .specimen-grid img {max-height:88px;}
+  .detail-label{width:100%;margin-block:4px;}
+  .detail-row {gap:0 14px;}
+  .detail-row :is(button,a,label){min-height:40px;}
+  .lab-presets {display:flex;}
+}
+@media(max-width:365px){
+  #solo .motion {font-size:17px; grid-template-columns:26px 1fr;}
+  .specimen-grid button {font-size:14px;}
+  #close-heading {font-size:27px;}
+  .lab-presets {display:grid;}
+}

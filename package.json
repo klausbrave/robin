@@ -1,0 +1,32 @@
+{
+  "name": "robin",
+  "version": "1.0.0",
+  "description": "An interactive European robin, its procedural model, and the Sunwing production notebook.",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/klausbrave/robin.git"
+  },
+  "homepage": "https://field-perch.klausbiz.chatgpt.site/",
+  "workspaces": [
+    "viewer"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "notebook": "npm run notebook --workspace=viewer --",
+    "dev": "npm run dev --workspace=viewer --",
+    "build": "npm run build --workspace=viewer --",
+    "build:site": "npm run build:site --workspace=viewer --",
+    "preview": "npm run preview --workspace=viewer --",
+    "test": "npm run test --workspace=viewer --",
+    "check:browser": "npm run check:browser --workspace=viewer --",
+    "check:notebook": "npm run check:notebook --workspace=viewer --",
+    "render": "npm run render --workspace=viewer --",
+    "optimize-assets": "npm run optimize-assets --workspace=viewer --",
+    "verify:rig": "node tools/verify-rig.mjs",
+    "check:film": "STILLS=1.75,16.75,26.3 WIDTH=960 npm run render"
+  }
+}

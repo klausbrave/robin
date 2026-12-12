@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f1e4">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="%BASE_URL%assets/robin.glb" as="fetch" crossorigin>
+  <title>European robin · Field Perch</title>
+</head>
+<body>
+  <header class="masthead">
+    <a href="./" class="wordmark"><span id="brand-icon" aria-hidden="true"></span>Field Perch</a>
+    <div class="masthead-species"><span>European robin</span><i>Erithacus rubecula</i></div>
+    <a class="notebook-link" href="./notebook/" aria-label="Production notebook">
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14M5 9c1.5-.3 2.6-.15 4 .35M5 12.4c1.5-.3 2.6-.15 4 .35M15 9.3c1.6-.53 2.4-.6 4-.3M15 12.7c1.6-.53 2.4-.6 4-.3"/>
+      </svg>
+      <span><span class="notebook-prefix">Production </span>notebook</span>
+    </a>
+    <button id="open-plumage" aria-label="Plumage lab" class="lab-launch" type="button" aria-controls="plumage-lab" aria-expanded="false" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21 17 7M6 17C4 10 11 4 21 3c-.6 8-6 16-14 15M10 14l-.5-4m3.5 1 4 .5"/></svg>
+      <span><span class="lab-prefix">Plumage </span>lab</span>
+    </button>
+  </header>
+  <main class="page">
+    <div class="species-heading">
+      <h1>European robin</h1><i>Erithacus rubecula</i>
+      <nav class="modes" aria-label="Live 3D scenes">
+        <button type="button" data-world="perch" aria-pressed="true" disabled>Perch</button>
+        <button type="button" data-world="flight" aria-pressed="false" disabled>Flight</button>
+        <button type="button" data-world="pair" aria-pressed="false" disabled>Courtship</button>
+      </nav>
+    </div>
+    <div class="layout">
+      <section class="viewer" aria-label="Interactive three-dimensional robin">
+        <div id="stage" class="stage" tabindex="0" aria-describedby="controls-help">
+          <img class="perch-preview" alt="" width="1021" height="656" fetchpriority="high" src="%BASE_URL%assets/sunwing/willow.webp">
+          <div id="loading" class="loading" role="status">Loading the robin…</div>
+          <div id="graphics-status" hidden class="loading" role="status">Restoring the 3D view…</div>
+          <div id="pair-status" hidden class="loading" role="status">Preparing the nest…</div>
+          <div id="lab-caption" class="lab-caption" hidden>
+            <span id="lab-tract-label"></span>
+            <span class="lab-scale"><i></i><span></span></span>
+          </div>
+          <button class="retry" id="retry" type="button" hidden>Try 3D again</button>
+          <div class="wing-inspection" id="wing-inspection" hidden>
+            <label for="wing-phase">Wingbeat phase</label>
+            <input type="range" id="wing-phase" min="0" max="100" value="18">
+            <div role="group" aria-label="View of the wing">
+              <button type="button" data-wing-side="upper" aria-pressed="true">Upper wing</button>
+              <button type="button" data-wing-side="under" aria-pressed="false">Underwing</button>
+              <button type="button" data-wing-side="sun" aria-pressed="false">Backlight</button>
+            </div>
+          </div>
+          <div class="viewport-tools">
+            <div class="tools-group">
+              <button type="button" data-camera="out" aria-label="Zoom out" title="Zoom out"></button>
+              <button type="button" data-camera="in" aria-label="Zoom in" title="Zoom in"></button>
+              <button type="button" data-camera="home" aria-label="Reset view" title="Reset view"></button>
+            </div>
+            <div class="tools-group">
+              <button type="button" data-camera="wing" aria-label="Wing close-up" title="Wing close-up" aria-pressed="false"></button>
+              <button type="button" data-camera="eye" aria-label="Eye close-up" title="Eye close-up" aria-pressed="false"></button>
+            </div>
+          </div>
+        </div>
+        <div class="air-controls transport" hidden>
+          <button id="hold-air" type="button">Pause</button>
+          <button id="step-air" type="button" title="Pause and advance 1/120 second of flight">Step</button>
+          <button id="follow" type="button" aria-pressed="true">Follow</button>
+          <button id="loop-air" type="button" aria-pressed="false">Repeat</button>
+          <button id="flight-sound" type="button" aria-pressed="false" title="Synthesised wing flutter">Sound</button>
+          <label>Speed <select id="speed" aria-label="Flight speed">
+            <option value="sunwing" selected>Sunwing</option>
+            <option value="0.25">0.08×</option><option value="0.5625">0.18×</option>
+            <option value="1">0.32×</option><option value="1.5625">0.5×</option>
+            <option value="3.125">1×</option>
+          </select></label>
+          <output id="flight-phase"></output>
+        </div>
+        <div class="story-controls transport" hidden>
+          <button id="story-play" type="button">Play</button>
+          <input type="range" id="story-time" aria-label="Courtship time" min="0" max="32" step="0.0083333333" value="0">
+          <output for="story-time" id="elapsed">0.0 / 32 s</output>
+          <button id="story-audio" type="button" aria-pressed="false">Sound off</button>
+        </div>
+        <p id="controls-help" class="controls-help">
+          <span>Drag to orbit · Scroll or pinch to zoom<span class="pin-help"> · Double-click a feather to follow it</span><span class="pin-touch"> · Double-tap a feather to follow it</span><span class="keyboard-help">Click or Tab into the view. W/S forward/back · A/D left/right · Q up · E down</span></span><span id="stage-status" role="status">Loading</span>
+        </p>
+        <div class="detail-study-links" aria-label="More features">
+          <div class="detail-row"><span class="detail-label">Inspect</span>
+          <button type="button" id="inspect-wing" aria-controls="wing-inspection" aria-expanded="false" disabled>Inspect wingbeat</button>
+          <button type="button" data-live-focus="breast" aria-pressed="false" disabled>Breast front view</button>
+          <button type="button" data-live-focus="crown" aria-pressed="false" disabled>Head feathers</button>
+          <button type="button" data-live-focus="cheek" aria-pressed="false" disabled>Cheek</button>
+          <button type="button" data-live-focus="ruffle" aria-pressed="false" disabled>Ruffle view</button>
+          <button type="button" id="ruffle-feathers" disabled>Ruffle feathers</button>
+          <button type="button" data-live-focus="breath" aria-pressed="false" disabled>Chest close-up</button>
+          </div>
+          <div class="detail-row"><span class="detail-label">Studies</span>
+          <a href="./notebook/#plumage">Compare plumage</a>
+          <button type="button" data-study="feather">Early feather study</button>
+          <button type="button" data-study="eye">Early eye study</button>
+          <button type="button" data-study="voice">Early song study</button>
+          </div>
+          <div class="detail-row"><span class="detail-label">Tools</span>
+          <label><input id="clay-view" type="checkbox" disabled> Clay view</label>
+          <label><input id="slow-motion" type="checkbox" disabled> Slow motion</label>
+          <label><input id="feather-guides" type="checkbox" disabled> Track primaries</label>
+          <span id="guide-legend" hidden><span>P7</span><span>P8</span><span>P9</span></span>
+          </div>
+        </div>
+      </section>
+      <section id="plumage-lab" class="plumage-lab" aria-labelledby="lab-title" hidden>
+        <header class="lab-header">
+          <div><span class="lab-eyebrow">Live specimen study</span><h2 id="lab-title" tabindex="-1">Plumage lab</h2></div>
+          <button type="button" class="lab-close" aria-label="Close plumage lab">&times;</button>
+        </header>
+        <div class="lab-fields">
+          <label class="lab-eyebrow" for="lab-tract">Feather tract</label>
+          <select id="lab-tract"></select>
+          <p class="lab-note" id="lab-tract-note"></p>
+          <div class="lab-segment lab-frame" role="group" aria-label="Inspection view">
+            <button type="button" data-frame="macro" aria-pressed="true">Tract close-up</button>
+            <button type="button" data-frame="body" aria-pressed="false">Whole bird</button>
+          </div>
+          <fieldset><legend>Feather posture</legend>
+            <div class="lab-segment lab-presets" role="group" aria-label="Tract preset"></div>
+            <div id="lab-posture"></div>
+            <button type="button" class="lab-ruffle">Preview ruffle <span aria-hidden="true">&#8599;</span></button>
+          </fieldset>
+          <fieldset><legend>Vane structure</legend>
+            <p class="lab-note">Barbs branch from the shaft. Finer barbules link them into a vane.</p>
+            <div id="lab-structure"></div>
+          </fieldset>
+          <details class="lab-light"><summary>Inspection light</summary>
+            <p class="lab-note">Shared across tracts. Turn the light to see the edges cast shadows.</p>
+            <div id="lab-lighting"></div>
+          </details>
+          <footer class="lab-foot"><span id="lab-count" title="Active 3D branches on the nearest feathers, not a count for the entire bird"></span><button type="button" id="lab-reset">Reset all</button></footer>
+        </div>
+      </section>
+      <aside class="pair-notes inspector" hidden aria-label="Courtship chapters">
+        <div class="scene-label">Live 3D &nbsp; / &nbsp; 32 seconds</div>
+        <h2>What We Build Together</h2>
+        <p>She brings the moss. He brings breakfast. Together they make a home.</p>
+        <div id="chapters"></div>
+        <div class="pair-lenses" aria-label="Camera">
+          <button type="button" data-lens="cut" aria-pressed="true">Director</button>
+          <button type="button" data-lens="wide" aria-pressed="false">Wide</button>
+          <button type="button" data-lens="free" aria-pressed="false">Orbit</button>
+        </div>
+        <p class="fine">Drag to orbit. Scroll or pinch to zoom. Select Director to return to the moving camera.</p>
+        <p class="fine">Song adapted from <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Robin_Singing_video.webm">Gail Hampshire’s Robin Singing</a> · <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener">CC BY 2.0</a></p>
+      </aside>
+      <aside class="inspector" id="solo"  aria-label="Robin controls">
+        <section class="specimens" aria-labelledby="close-heading">
+          <h2 id="close-heading">Close-ups</h2>
+          <div class="specimen-grid">
+            <button type="button" data-live-focus="eye" aria-label="Eye reflection" aria-pressed="false" disabled><img alt="" width="384" height="216" src="%BASE_URL%assets/sunwing/eye.webp"><span>Eye</span></button>
+            <button type="button" data-live-focus="bill" aria-label="Bill close-up" aria-pressed="false" disabled><img alt="" width="384" height="216" src="%BASE_URL%assets/sunwing/bill.webp"><span>Bill</span></button>
+            <button type="button" data-live-focus="feathers" aria-label="Breast and belly feathers" aria-pressed="false" disabled><img alt="" width="384" height="216" src="%BASE_URL%assets/sunwing/breast.webp"><span>Breast</span></button>
+            <button type="button" data-live-focus="shoulder" aria-pressed="false" disabled><img alt="" width="384" height="216" src="%BASE_URL%assets/sunwing/shoulder.webp"><span>Shoulder</span></button>
+            <button type="button" id="show-backlight" aria-controls="wing-inspection" aria-label="Backlit wing" aria-pressed="false" disabled><img alt="" width="384" height="216" src="%BASE_URL%assets/sunwing/sun.webp"><span>Backlight</span></button>
+            <button type="button" data-live-focus="foot" aria-label="Foot close-up" aria-pressed="false" disabled><img alt="" width="384" height="216" src="%BASE_URL%assets/sunwing/feet.webp"><span>Feet</span></button>
+          </div>
+        </section>
+        <section aria-labelledby="movement-heading" class="movement">
+          <h2 id="movement-heading">Movement</h2>
+          <div id="movement" class="movement-list"></div>
+        </section>
+        <section aria-labelledby="voice-heading" class="voice">
+          <h2 id="voice-heading">Voice</h2>
+          <div class="audio-options">
+            <button type="button" id="audio-mute" aria-label="Mute recordings" aria-pressed="false">Sound on</button>
+            <label for="audio-volume" class="visually-hidden">Recording volume</label>
+            <input type="range" id="audio-volume" min="0" max="1" step=".05" value=".85">
+          </div>
+          <div id="voice-list"><p class="status-note" role="status">Loading the recordings…</p></div>
+          <p id="audio-status" class="visually-hidden" role="status"></p>
+        </section>
+      </aside>
+    </div>
+    <details class="habitat-credits"><summary>Plumage photograph credit</summary>
+      <p>The contour texture incorporates feather detail from <cite>Erithacus rubecula profile</cite> by C-M. The feather samples were cropped, filtered and mapped to the model. The adapted contour texture is available under the same licence. <a href="https://commons.wikimedia.org/wiki/File:Erithacus_rubecula_profile.jpg">Original photograph</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </details>
+  </main>
+  <footer class="field-footer">
+    <span>Built by <a href="https://klaus.co.nz">Klaus Bravenboer</a> from <a href="https://hackhumanity.com">Hack Humanity</a>.</span>
+    <nav aria-label="More about the robin"><a href="./notebook/">Production notebook</a><a href="./notebook/#credits">Credits and sources</a></nav>
+  </footer>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <header>
+      <h2 id="detail-title"></h2>
+      <form method="dialog"><button aria-label="Close study">×</button></form>
+    </header>
+    <video controls playsinline preload="metadata" aria-labelledby="detail-title"></video>
+    <p hidden class="study-error" role="status">The video could not load. You can close this panel and continue exploring.</p>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

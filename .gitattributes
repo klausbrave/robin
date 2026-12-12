@@ -1,0 +1,17 @@
+* text=auto eol=lf
+*.glb binary
+*.npy binary
+*.npz binary
+*.bin binary
+*.hdr binary
+*.webp binary
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.m4a binary
+*.wav binary
+*.cu linguist-language=CUDA
+viewer/publish/journal.json linguist-generated=true
+viewer/publish/measurements.json linguist-generated=true
+viewer/src/plumage-visibility.json linguist-generated=true
+viewer/public/assets/repertoire/motion.json linguist-generated=true

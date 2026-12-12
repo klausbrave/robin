@@ -1,0 +1,29 @@
+{
+  "name": "field-perch",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "notebook": "node scripts/build-public.mjs",
+    "dev": "npm run notebook && vite --host 127.0.0.1 --port 5179 --strictPort",
+    "build": "npm run notebook && vite build",
+    "build:site": "npm run notebook && node scripts/package-field.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5180 --strictPort",
+    "test": "node --test --test-concurrency=1 scripts/*.test.mjs",
+    "check:browser": "node scripts/browser-check.mjs",
+    "check:notebook": "npm run notebook && node publish/check.mjs",
+    "render": "node scripts/sunwing-render.mjs",
+    "optimize-assets": "node scripts/optimize-assets.mjs"
+  },
+  "dependencies": {
+    "three": "0.184.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "meshoptimizer": "1.3.0",
+    "vite": "7.3.8",
+    "playwright": "1.66.0"
+  },
+  "license": "MIT"
+}
