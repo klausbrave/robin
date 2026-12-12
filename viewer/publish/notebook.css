@@ -374,3 +374,12 @@ dialog .tools{display:none}
  .film-links{gap:10px 16px}
  .film-links .link{font-size:14px}
 }
+
+.source-link { flex:none; width:42px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; color:var(--ink); }
+.source-link svg { display:block; width:23px; height:23px; }
+.source-link:hover { color:#8d4929; background:#89533110; }
+.source-link:focus-visible { outline:2px solid #8d4929; outline-offset:1px; }
+.header-actions { display:flex; flex:none; align-items:center; gap:12px; margin-right:-8px; }
+@media(max-width:930px){header nav{display:none}}
+@media(max-width:550px){.header-actions{gap:4px}}
+@media(max-width:359px){header .brand .icon{display:none}}

@@ -35,3 +35,25 @@
   .wordmark {font-size:19px;}
   .masthead {gap:6px; padding:0 8px;}
 }
+
+.source-link { flex:0 0 42px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; color:var(--ink); }
+.source-link svg { display:block; width:23px; height:23px; }
+.source-link:hover { color:#8d4929; background:#89533110; }
+.source-link:focus-visible { outline:2px solid #8d4929; outline-offset:1px; }
+.masthead .source-link { margin-inline:-10px -8px; }
+@media(max-width:720px) { .masthead {gap:12px;} }
+@media(max-width:545px) {
+  .masthead .lab-prefix {display:none;}
+  .masthead .lab-launch>span::first-letter {text-transform:uppercase}
+}
+@media(max-width:425px) {
+  .masthead {gap:8px;padding-inline:10px;}
+  .masthead .source-link {margin-inline:-2px -5px;}
+  .masthead .lab-launch svg,.notebook-link svg {display:none;}
+}
+@media(max-width:355px) {
+  .masthead {gap:5px;padding-inline:8px;}
+  .masthead .lab-launch {padding-inline:8px;}
+  .masthead .notebook-link {font-size:13px;}
+  .masthead .wordmark svg {width:25px;}
+}

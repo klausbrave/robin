@@ -50,4 +50,6 @@ Gail Hampshire’s [*Robin Singing*](https://commons.wikimedia.org/wiki/File:Rob
 
 ## Software
 
+The GitHub mark in the headers comes from [Simple Icons 11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0) ([CC0](https://github.com/simple-icons/simple-icons/blob/11.15.0/LICENSE.md)). The mark identifies the repository host and belongs to GitHub.
+
 [Three.js](https://github.com/mrdoob/three.js) renders the bird in real time. Python scripts build its rig in [Blender](https://www.blender.org/). [glTF Transform](https://gltf-transform.dev/), [meshoptimizer](https://github.com/zeux/meshoptimizer), [Vite](https://vite.dev/) and [Playwright](https://playwright.dev/) support the browser edition. See the [lockfile](package-lock.json) for the exact dependency versions. Keep third-party notices when distributing bundled code. The project includes no copies of the research papers or the example repositories listed in the guide.
